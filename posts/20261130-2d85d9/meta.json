@@ -1,0 +1,28 @@
+{
+  "id": "20261130-2d85d9",
+  "title": "창원총국 라디오시스템 IP리스트 및 Portmap(2026.11.30일자)",
+  "author": "admin",
+  "isNotice": false,
+  "createdAt": "2026-11-30T07:42:32.548Z",
+  "updatedAt": "2026-11-30T07:42:32.548Z",
+  "attachmentCount": 1,
+  "hasImage": false,
+  "hasLargeFile": false,
+  "attachmentNames": [
+    "창원_IP리스트 및 Portmap_v5_최종_20261130.xlsx"
+  ],
+  "no": 3,
+  "attachments": [
+    {
+      "id": "1796024464610_7c77c1",
+      "name": "창원_IP리스트 및 Portmap_v5_최종_20261130.xlsx",
+      "path": "posts/20261130-2d85d9/files/file_1796024464610_7c77c1.xlsx",
+      "size": 19783,
+      "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "isImage": false,
+      "uploadedAt": "2026-11-30T07:41:05.969Z",
+      "storage": "github"
+    }
+  ],
+  "images": []
+}
