@@ -1,6 +1,21 @@
 {
-  "lastNo": 2,
+  "lastNo": 3,
   "posts": [
+    {
+      "id": "20261130-2d85d9",
+      "title": "창원총국 라디오시스템 IP리스트 및 Portmap(2026.11.30일자)",
+      "author": "admin",
+      "isNotice": false,
+      "createdAt": "2026-11-30T07:42:32.548Z",
+      "updatedAt": "2026-11-30T07:42:32.548Z",
+      "attachmentCount": 1,
+      "hasImage": false,
+      "hasLargeFile": false,
+      "attachmentNames": [
+        "창원_IP리스트 및 Portmap_v5_최종_20261130.xlsx"
+      ],
+      "no": 3
+    },
     {
       "id": "20261127-7020a3",
       "title": "라디오 진행자 비상연락망(2026.11.27)",
