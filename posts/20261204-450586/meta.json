@@ -1,0 +1,28 @@
+{
+  "id": "20261204-450586",
+  "title": "창원총국 라디오 E-SOP",
+  "author": "admin",
+  "isNotice": false,
+  "createdAt": "2026-12-04T06:30:59.690Z",
+  "updatedAt": "2026-12-04T06:30:59.690Z",
+  "attachmentCount": 1,
+  "hasImage": false,
+  "hasLargeFile": true,
+  "attachmentNames": [
+    "창원 R주조 E-SOP_20261022_허준.pptx"
+  ],
+  "no": 5,
+  "attachments": [
+    {
+      "id": "1796365686484_4a309a",
+      "name": "창원 R주조 E-SOP_20261022_허준.pptx",
+      "path": "posts/20261204-450586/files/file_1796365686484_4a309a.pptx",
+      "size": 31661813,
+      "mimeType": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "isImage": false,
+      "uploadedAt": "2026-12-04T06:28:08.994Z",
+      "storage": "supabase"
+    }
+  ],
+  "images": []
+}
