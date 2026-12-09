@@ -1,6 +1,21 @@
 {
-  "lastNo": 5,
+  "lastNo": 6,
   "posts": [
+    {
+      "id": "20261209-1e23cf",
+      "title": "[방송사고예방교육] 라디오 AFS 운용 교육자료 - CASS 개시·종료멘트 교체, 녹음 프로그램 입고 (2026.12.09)",
+      "author": "배인탁",
+      "isNotice": false,
+      "createdAt": "2026-12-09T00:35:45.233Z",
+      "updatedAt": "2026-12-09T00:35:45.233Z",
+      "attachmentCount": 1,
+      "hasImage": false,
+      "hasLargeFile": false,
+      "attachmentNames": [
+        "라디오 AFS 운용 교육자료 (CASS 개시멘트·녹음 프로그램 입고).pdf"
+      ],
+      "no": 6
+    },
     {
       "id": "20261204-450586",
       "title": "창원총국 라디오 E-SOP",
