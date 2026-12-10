@@ -42,7 +42,7 @@
   <td style="text-align: center;">MC</td>
   <td style="text-align: center;"><strong>윤준건</strong></td>
   <td style="text-align: center;"><code>-9 dB</code></td>
-  <td style="text-align: center;">MIC-1</td>
+  <td style="text-align: center;"><span style="color: rgb(22, 163, 74); font-weight: bold;">MIC-1</span></td>
   </tr>
   <tr>
   <td rowspan="4" style="text-align: center; vertical-align: middle;">리포터</td>
@@ -57,7 +57,7 @@
   </tr>
   <tr>
   <td style="text-align: center;"><strong>김아린</strong></td>
-  <td style="text-align: center;"><code>-8 dB</code></td>
+  <td style="text-align: center;"><code>-6 dB</code></td>
   <td style="text-align: center;">MIC-2</td>
   </tr>
   <tr>
@@ -74,12 +74,12 @@
   <tr>
   <td style="text-align: center;"><strong>김영록</strong></td>
   <td style="text-align: center;"><code>-3 dB</code></td>
-  <td style="text-align: center;"><br></td>
+  <td style="text-align: center;"><span style="color: rgb(220, 38, 38); font-weight: bold;">MIC-3</span></td>
   </tr>
   <tr>
   <td style="text-align: center;"><strong>최정훈</strong></td>
   <td style="text-align: center;"><code>-8 dB</code></td>
-  <td style="text-align: center;"><br></td>
+  <td style="text-align: center;"><span style="font-weight: bold; color: rgb(220, 38, 38);">MIC-3</span></td>
   </tr>
   <tr>
   <td style="text-align: center;"><strong>김우겸</strong></td>
@@ -88,49 +88,48 @@
   </tr>
   <tr>
   <td style="text-align: center;"><span style="font-weight: 700;">예창완</span></td>
-  <td style="text-align: center;"><code>-8 dB</code></td>
+  <td style="text-align: center;"><code>-6 dB</code></td>
+  <td style="text-align: center;"><span style="color: rgb(220, 38, 38); font-weight: bold;">MIC-3</span></td>
+  </tr>
+  <tr>
+  <td style="text-align: center;"><span style="font-weight: 700;">류성국</span></td>
+  <td style="text-align: center;"><code>-6 dB</code></td>
   <td style="text-align: center;">MIC-2</td>
   </tr>
   <tr>
-  <td style="text-align: center;"><br></td>
-  <td style="text-align: center;"><code>-8 dB</code></td>
-  <td style="text-align: center;">MIC-2</td>
-  </tr>
-  <tr>
-  <td rowspan="4" style="text-align: center; vertical-align: middle;">일요시사세상</td>
+  <td rowspan="4" style="text-align: center; vertical-align: middle;">이런 법 저런 법 <br><br>일 편한 세상</td>
   <td style="text-align: center;"><strong>김두현</strong></td>
   <td style="text-align: center;"><code>-8 dB</code></td>
-  <td style="text-align: center;">-</td>
+  <td style="text-align: center;">MIC-2</td>
   </tr>
   <tr>
-  <td style="text-align: center;"><strong>진효진</strong></td>
+  <td style="text-align: center;"><span style="font-weight: 700;">진희정</span></td>
   <td style="text-align: center;"><code>-4 dB</code></td>
-  <td style="text-align: center;">-</td>
+  <td style="text-align: center;">MIC-2</td>
   </tr>
   <tr>
-  <td style="text-align: center;"><strong>김정식</strong></td>
+  <td style="text-align: center;"><strong>김형석</strong></td>
   <td style="text-align: center;"><code>-5 dB</code></td>
-  <td style="text-align: center;">-</td>
+  <td style="text-align: center;">MIC-2</td>
   </tr>
   <tr>
-  <td style="text-align: center;"><strong>최목현</strong></td>
-  <td style="text-align: center;"><code>-14 dB</code></td>
-  <td style="text-align: center;">-</td>
+  <td style="text-align: center;"><strong>최용현</strong></td>
+  <td style="text-align: center;"><code>-11 dB</code></td>
+  <td style="text-align: center;">MIC-2</td>
   </tr>
   <!-- [전국일주] -->
   <tr>
   <td style="text-align: center; vertical-align: middle;"><strong>[전국일주]</strong></td>
   <td style="text-align: center;">리포터</td>
   <td style="text-align: center;"><strong>강가연</strong></td>
-  <td style="text-align: center;"><code>-4 dB</code></td>
-  <td style="text-align: center;">-</td>
+  <td style="text-align: center;"><code>-6 dB</code></td>
+  <td style="text-align: center;">MIC-2</td>
   </tr>
   </tbody>
 </table>
 <blockquote>
-<p><strong>메모 반영 사항</strong></p>
+<p><strong>출연진 관련 메모</strong></p>
 <ul>
-<li><strong>박수연 (<code>-8 dB</code>)</strong>: 원문 메모의 빨간색 밑줄 표시를 유지했습니다.</li>
-<li><strong>정치먼데이 (<code>M2</code>, <code>M3</code>)</strong>: 출연진 옆에 원으로 표기된 마이크 채널 번호를 비고란에 분리했고, 취소선 처리된 기존 성함 대신 수정 기재된 <strong>김영옥</strong>으로 반영했습니다.</li>
+<li>리포터 및 출연진 변경 시 수정해서 업데이트 할 것<br></li><li>진형익의원은 마이크에 최대한 가깝게 앉으셔서 목소리가 크게 수음되는 편 / 반대로 김영록 의원은 마이크와 멀리 떨어져 앉으심. 두분 출연하실 때 출연자 마이크 위치에 따라 레벨 조정 필요함</li><li>정치먼데이 때 보이는 라디오를 함께 해서, 카메라가 얼굴을 가리는 경우에 대비해 마이크 이동 및 자리 위치수정이 잦은 편. 거기에 맞게 유동적으로 1-2dB씩 마이크 레벨 바꿔주는 것 권장</li><li>최용현 변호사는 목소리가 매우 큼. 코너 시작전에 미리 dB 깎아놓을 것.</li>
 </ul>
 </blockquote>
