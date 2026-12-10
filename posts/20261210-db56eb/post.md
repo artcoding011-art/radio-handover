@@ -38,7 +38,7 @@
   </tr>
   <!-- [라이브경남] -->
   <tr>
-  <td rowspan="13" style="text-align: center; vertical-align: middle;"><strong>[라이브경남]</strong></td>
+  <td rowspan="15" style="text-align: center; vertical-align: middle;"><strong>[라이브경남]</strong></td>
   <td style="text-align: center;">MC</td>
   <td style="text-align: center;"><strong>윤준건</strong></td>
   <td style="text-align: center;"><code>-9 dB</code></td>
