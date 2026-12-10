@@ -1,6 +1,19 @@
 {
-  "lastNo": 6,
+  "lastNo": 7,
   "posts": [
+    {
+      "id": "20261210-db56eb",
+      "title": "라이브경남 출연진 오디오레벨 설정표",
+      "author": "admin",
+      "isNotice": false,
+      "createdAt": "2026-12-10T01:32:39.178Z",
+      "updatedAt": "2026-12-10T01:32:39.178Z",
+      "attachmentCount": 0,
+      "hasImage": false,
+      "hasLargeFile": false,
+      "attachmentNames": [],
+      "no": 7
+    },
     {
       "id": "20261209-1e23cf",
       "title": "[방송사고예방교육] 라디오 AFS 운용 교육자료 - CASS 개시·종료멘트 교체, 녹음 프로그램 입고 (2026.12.09)",
