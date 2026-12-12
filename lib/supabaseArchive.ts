@@ -30,6 +30,31 @@ function getSupabaseClient(): SupabaseClient {
 }
 
 /**
+ * 대용량 파일(Supabase Storage) 바이너리 직접 다운로드 (AI 검색 텍스트 추출용)
+ */
+export async function downloadSupabaseArchiveFile(
+  filePath: string
+): Promise<Buffer | null> {
+  try {
+    const supabase = getSupabaseClient()
+    const { data, error } = await supabase.storage
+      .from(SUPABASE_ARCHIVE_BUCKET)
+      .download(filePath)
+
+    if (error || !data) {
+      console.warn('[Supabase Archive] 파일 다운로드 실패:', filePath, error?.message)
+      return null
+    }
+
+    const arrayBuffer = await data.arrayBuffer()
+    return Buffer.from(arrayBuffer)
+  } catch (err) {
+    console.warn('[Supabase Archive] 파일 다운로드 예외:', filePath, err)
+    return null
+  }
+}
+
+/**
  * 대용량 파일(Supabase Storage) 1회용 다운로드 URL 발급 (유효시간 5분)
  */
 export async function createSupabaseDownloadUrl(

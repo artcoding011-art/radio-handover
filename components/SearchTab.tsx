@@ -3,25 +3,6 @@
 import { useState, useCallback, useMemo, useEffect } from 'react'
 
 // ───────────── 타입 ─────────────
-interface FileNode {
-  name: string
-  path: string
-  type: 'file' | 'directory'
-  size?: number
-  ext?: string
-  children?: FileNode[]
-  modifiedAt?: string
-}
-
-interface AnalyzeResult {
-  rootPath: string
-  totalFiles: number
-  totalDirs: number
-  totalSize: number
-  tree: FileNode[]
-  extensions: Record<string, number>
-}
-
 export interface ChatHistoryItem {
   id: string;
   query: string;
@@ -30,129 +11,17 @@ export interface ChatHistoryItem {
   timestamp: number;
 }
 
-// ───────────── 유틸 ─────────────
-function formatBytes(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`
-  if (bytes < 1024 * 1024 * 1024) return `${(bytes / 1024 / 1024).toFixed(1)} MB`
-  return `${(bytes / 1024 / 1024 / 1024).toFixed(2)} GB`
-}
-
-const EXT_COLORS: Record<string, string> = {
-  '.txt': 'bg-gray-100 text-gray-600',
-  '.pdf': 'bg-red-100 text-red-600',
-  '.doc': 'bg-blue-100 text-blue-700',
-  '.docx': 'bg-blue-100 text-blue-700',
-  '.xls': 'bg-green-100 text-green-700',
-  '.xlsx': 'bg-green-100 text-green-700',
-  '.ppt': 'bg-orange-100 text-orange-700',
-  '.pptx': 'bg-orange-100 text-orange-700',
-  '.hwp': 'bg-sky-100 text-sky-700',
-  '.hwpx': 'bg-sky-100 text-sky-700',
-  '.mp3': 'bg-purple-100 text-purple-700',
-  '.wav': 'bg-purple-100 text-purple-700',
-  '.mp4': 'bg-pink-100 text-pink-700',
-  '.jpg': 'bg-yellow-100 text-yellow-700',
-  '.jpeg': 'bg-yellow-100 text-yellow-700',
-  '.png': 'bg-yellow-100 text-yellow-700',
-  '.csv': 'bg-teal-100 text-teal-700',
-  '.json': 'bg-amber-100 text-amber-700',
-  '.md': 'bg-slate-100 text-slate-700',
-}
-
-// ───────────── 파일 트리 노드 ─────────────
-function FileTreeNode({ node, depth = 0 }: { node: FileNode; depth?: number }) {
-  const [open, setOpen] = useState(depth < 1)
-  const isDir = node.type === 'directory'
-  const extClass = EXT_COLORS[node.ext || ''] || 'bg-gray-100 text-gray-500'
-
-  return (
-    <div style={{ paddingLeft: depth * 16 }}>
-      <div
-        className={`flex items-center gap-2 py-1.5 px-2 rounded-lg hover:bg-gray-50 cursor-pointer group transition-colors`}
-        onClick={() => isDir && setOpen(o => !o)}
-      >
-        {/* 아이콘 */}
-        {isDir ? (
-          <span className="text-indigo-400 flex-shrink-0">
-            {open ? (
-              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                <path d="M2 6a2 2 0 012-2h5l2 2h5a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z" />
-              </svg>
-            ) : (
-              <svg className="w-4 h-4 opacity-60" fill="currentColor" viewBox="0 0 20 20">
-                <path d="M2 6a2 2 0 012-2h5l2 2h5a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z" />
-              </svg>
-            )}
-          </span>
-        ) : (
-          <span className="w-4 h-4 flex-shrink-0 text-gray-300">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" className="w-4 h-4">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5}
-                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-            </svg>
-          </span>
-        )}
-
-        {/* 이름 */}
-        <span className={`text-sm font-medium truncate flex-1 min-w-0 ${isDir ? 'text-indigo-700 font-semibold' : 'text-gray-700'}`}>
-          {node.name}
-        </span>
-
-        {/* 파일: 확장자 + 크기 */}
-        {!isDir && (
-          <div className="flex items-center gap-1.5 flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity">
-            {node.ext && (
-              <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${extClass}`}>
-                {node.ext.slice(1).toUpperCase()}
-              </span>
-            )}
-            {node.size !== undefined && (
-              <span className="text-[11px] text-gray-400">{formatBytes(node.size)}</span>
-            )}
-          </div>
-        )}
-
-        {/* 디렉터리: 토글 화살표 */}
-        {isDir && (
-          <svg
-            className={`w-3.5 h-3.5 flex-shrink-0 text-indigo-300 transition-transform ${open ? 'rotate-180' : ''}`}
-            fill="none" stroke="currentColor" viewBox="0 0 24 24"
-          >
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-          </svg>
-        )}
-      </div>
-
-      {/* 하위 */}
-      {isDir && open && node.children && (
-        <div>
-          {node.children.map((child, i) => (
-            <FileTreeNode key={i} node={child} depth={depth + 1} />
-          ))}
-        </div>
-      )}
-    </div>
-  )
-}
+const DEFAULT_MODEL = 'gpt-6-luna'
 
 // ───────────── 메인 컴포넌트 ─────────────
 export default function SearchTab() {
   const [query, setQuery] = useState('')
-  const [pendingFiles, setPendingFiles] = useState<File[]>([])
 
   // AI 검색 상태
   const [isSearching, setIsSearching] = useState(false)
   const [searchResult, setSearchResult] = useState<string | null>(null)
   const [searchError, setSearchError] = useState<string | null>(null)
   const [dbSummary, setDbSummary] = useState<string | null>(null)
-  const [selectedModel, setSelectedModel] = useState('gemini-3.5-flash-lite')
-  const [useFolderContext, setUseFolderContext] = useState(false)
-
-  // 파일 업로드 (DnD) 상태
-  const [isDragOver, setIsDragOver] = useState(false)
-  const [isUploading, setIsUploading] = useState(false)
-  const [uploadMessage, setUploadMessage] = useState('')
 
   // 대화 내역 상태
   const [chatHistory, setChatHistory] = useState<ChatHistoryItem[]>([])
@@ -169,8 +38,9 @@ export default function SearchTab() {
     }
   }, [])
 
-  // DB 컨텍스트 상태
-  const [useDbContext, setUseDbContext] = useState(false)
+  // DB & 자료실 컨텍스트 상태
+  const [useDbContext, setUseDbContext] = useState(true)
+  const [useArchiveContext, setUseArchiveContext] = useState(true)
   const [dbOptions, setDbOptions] = useState({
     useHandover: true,
     useMwInspection: true,
@@ -187,114 +57,6 @@ export default function SearchTab() {
   const [dbFrom, setDbFrom] = useState(sevenDaysAgo)
   const [dbTo, setDbTo] = useState(today)
 
-  const handleDrop = useCallback((e: React.DragEvent) => {
-    e.preventDefault()
-    setIsDragOver(false)
-    if (isUploading) return
-
-    const droppedFiles = Array.from(e.dataTransfer.files)
-    
-    // Check for directories or zip
-    const hasDirOrZip = droppedFiles.some(f => 
-      !f.type && f.size % 4096 === 0 || f.name.endsWith('.zip')
-    )
-    if (hasDirOrZip) {
-      alert('압축파일 및 폴더는 업로드 할 수 없습니다. 개별파일로 올려주세요.')
-      return
-    }
-
-    setPendingFiles(prev => {
-      const newFiles = [...prev, ...droppedFiles]
-      if (newFiles.length > 5) {
-        alert('최대 5개의 파일까지만 올릴 수 있습니다.')
-        return newFiles.slice(0, 5)
-      }
-      return newFiles
-    })
-  }, [isUploading])
-
-  const handleDragEnter = useCallback((e: React.DragEvent) => {
-    e.preventDefault()
-    setIsDragOver(true)
-  }, [])
-
-  const handleDragOver = useCallback((e: React.DragEvent) => {
-    e.preventDefault()
-    setIsDragOver(true)
-  }, [])
-  const handleDragLeave = useCallback((e: React.DragEvent) => {
-    e.preventDefault()
-    setIsDragOver(false)
-  }, [])
-
-  const startLearning = async () => {
-    if (pendingFiles.length === 0) return
-    setIsUploading(true)
-    
-    try {
-      // 중복 체크
-      const filenames = pendingFiles.map(f => f.name)
-      const dupRes = await fetch('/api/search/check-duplicate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ filenames })
-      })
-      const dupData = await dupRes.json()
-      const duplicates = dupData.duplicates || []
-
-      // 진행할 파일 필터링
-      const filesToProcess: File[] = []
-      for (const file of pendingFiles) {
-        if (duplicates.includes(file.name)) {
-          const confirmOverwrite = window.confirm(`'${file.name}' 은(는) 이전에 학습시킨 이력이 있는 파일입니다. 다시 학습시키겠습니까?`)
-          if (confirmOverwrite) {
-            filesToProcess.push(file)
-          }
-        } else {
-          filesToProcess.push(file)
-        }
-      }
-
-      if (filesToProcess.length === 0) {
-        setUploadMessage('학습할 파일이 없습니다.')
-        setPendingFiles([])
-        setIsUploading(false)
-        return
-      }
-
-      // 순차적 업로드
-      let successCount = 0
-      for (let i = 0; i < filesToProcess.length; i++) {
-        const file = filesToProcess[i]
-        setUploadMessage(`학습 중... (${i + 1}/${filesToProcess.length}) - ${file.name}`)
-        
-        const formData = new FormData()
-        formData.append('file', file)
-        
-        const upRes = await fetch('/api/search/upload-and-summarize', {
-          method: 'POST',
-          body: formData
-        })
-        if (upRes.ok) {
-          successCount++
-        }
-      }
-
-      setUploadMessage(`총 ${filesToProcess.length}개 중 ${successCount}개 학습 완료!`)
-      setPendingFiles([])
-      
-      setTimeout(() => {
-        setUploadMessage('')
-      }, 3000)
-
-    } catch (error) {
-      alert('학습 중 오류가 발생했습니다.')
-      setUploadMessage('')
-    } finally {
-      setIsUploading(false)
-    }
-  }
-
   // AI 검색 호출
   const handleSearch = useCallback(async (searchQuery: string = query) => {
     if (!searchQuery.trim()) return
@@ -306,11 +68,12 @@ export default function SearchTab() {
       const res = await fetch('/api/factchat/search', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ 
-          query: searchQuery.trim(), 
-          model: selectedModel,
-          useFolderContext,
+        body: JSON.stringify({
+          query: searchQuery.trim(),
+          model: DEFAULT_MODEL,
+          useFolderContext: false,
           useDbContext,
+          useArchiveContext,
           dbContextOptions: useDbContext ? {
             ...dbOptions,
             from: dbFrom,
@@ -341,44 +104,10 @@ export default function SearchTab() {
     } finally {
       setIsSearching(false)
     }
-  }, [query, selectedModel, useFolderContext, useDbContext, dbOptions, dbFrom, dbTo])
-
-
-
-
+  }, [query, useDbContext, useArchiveContext, dbOptions, dbFrom, dbTo])
 
   return (
-    <div 
-      className="bg-gradient-to-br from-blue-50/60 to-indigo-50/60 rounded-2xl shadow-md border border-gray-100 flex flex-col h-full overflow-hidden w-full relative"
-      onDragEnter={handleDragEnter}
-      onDragOver={handleDragOver}
-      onDragLeave={handleDragLeave}
-      onDrop={handleDrop}
-    >
-
-      {/* ── Drag Overlay ── */}
-      {isDragOver && (
-        <div className="absolute inset-0 z-50 bg-blue-500/20 backdrop-blur-sm flex flex-col items-center justify-center border-4 border-dashed border-blue-500 rounded-2xl pointer-events-none transition-all">
-          <div className="bg-white p-6 rounded-2xl shadow-xl flex flex-col items-center">
-            <svg className="w-16 h-16 text-blue-500 mb-4 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
-            </svg>
-            <h3 className="text-xl font-bold text-gray-800">여기에 파일을 놓아주세요</h3>
-            <p className="text-sm text-gray-500 mt-2">단일 파일만 업로드 가능합니다 (PDF, Word, Excel 등)</p>
-          </div>
-        </div>
-      )}
-
-      {/* ── Uploading Overlay ── */}
-      {isUploading && (
-        <div className="absolute inset-0 z-50 bg-white/60 backdrop-blur-sm flex flex-col items-center justify-center rounded-2xl transition-all">
-          <div className="bg-white px-8 py-6 rounded-2xl shadow-xl flex flex-col items-center border border-gray-100">
-            <div className="w-10 h-10 border-4 border-indigo-200 border-t-indigo-600 rounded-full animate-spin mb-4"></div>
-            <h3 className="text-lg font-bold text-gray-800">{uploadMessage}</h3>
-            <p className="text-sm text-gray-500 mt-2">완료될 때까지 창을 닫지 마세요...</p>
-          </div>
-        </div>
-      )}
+    <div className="bg-gradient-to-br from-blue-50/60 to-indigo-50/60 rounded-2xl shadow-md border border-gray-100 flex flex-col h-full overflow-hidden w-full relative">
 
       {/* ── 우측 상단: 대화 내역 버튼 ── */}
       <button 
@@ -478,36 +207,11 @@ export default function SearchTab() {
           </h2>
         </div>
 
-        {/* 모델 및 참고 옵션 */}
+        {/* 참고 옵션 */}
         <div className="w-full max-w-2xl mb-3 flex flex-col gap-2 px-1">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-            <label className="flex items-center gap-2 cursor-pointer group flex-shrink-0">
-              <input 
-                type="checkbox" 
-                checked={useFolderContext}
-                onChange={e => setUseFolderContext(e.target.checked)}
-                disabled={isSearching}
-                className="w-4 h-4 text-blue-600 bg-white border-gray-300 rounded focus:ring-blue-500 disabled:opacity-50 cursor-pointer"
-              />
-              <span className={`text-sm font-semibold transition-colors text-gray-700 group-hover:text-blue-600`}>
-                학습된 파일(Wiki) 참고하기
-              </span>
-            </label>
-            <select 
-              value={selectedModel}
-              onChange={e => setSelectedModel(e.target.value)}
-              disabled={isSearching}
-              className="w-full sm:w-auto text-sm font-medium border border-gray-200 rounded-lg px-3 py-1.5 bg-white text-gray-600 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 transition-shadow disabled:opacity-50 cursor-pointer shadow-sm"
-            >
-              <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash Lite (빠른 속도)</option>
-              <option value="gpt-5.4-nano">GPT 5.4 Nano (가성비 최고)</option>
-              <option value="claude-haiku-4-5-20251001">Claude 4.5 Haiku (빠른 분석)</option>
-            </select>
-          </div>
-
           {/* DB 컨텍스트 옵션 */}
           <div className="border border-indigo-100 rounded-xl bg-indigo-50/40 p-3">
-            <label className="flex items-center gap-2 cursor-pointer group mb-2">
+            <label className="flex items-center gap-2 cursor-pointer group">
               <input
                 type="checkbox"
                 checked={useDbContext}
@@ -521,7 +225,7 @@ export default function SearchTab() {
               <span className="text-[11px] text-indigo-400 font-medium">업무인계서 · 점검일지 등 DB를 AI가 읽습니다</span>
             </label>
             {useDbContext && (
-              <div className="ml-6 space-y-2">
+              <div className="ml-6 mt-2 space-y-2">
                 {/* 데이터 종류 체크박스 */}
                 <div className="flex flex-wrap gap-2">
                   {([
@@ -573,6 +277,25 @@ export default function SearchTab() {
               </div>
             )}
           </div>
+
+          {/* 자료실 컨텍스트 옵션 */}
+          <div className="border border-blue-100 rounded-xl bg-blue-50/40 p-3">
+            <label className="flex items-center gap-2 cursor-pointer group flex-wrap">
+              <input
+                type="checkbox"
+                checked={useArchiveContext}
+                onChange={e => setUseArchiveContext(e.target.checked)}
+                disabled={isSearching}
+                className="w-4 h-4 text-blue-600 bg-white border-gray-300 rounded focus:ring-blue-500 disabled:opacity-50 cursor-pointer"
+              />
+              <span className="text-sm font-bold text-blue-700 group-hover:text-blue-900 transition-colors">
+                📚 자료실 참고하기
+              </span>
+              <span className="text-[11px] text-blue-500 font-medium">
+                자료실 게시글 · 첨부파일(GitHub · 대용량 DB) 내용을 전체 기간에서 AI가 읽습니다
+              </span>
+            </label>
+          </div>
         </div>
 
         {/* 검색 입력창 */}
@@ -603,14 +326,12 @@ export default function SearchTab() {
             )}
           </button>
         </div>
-
-
       </div>
 
       {/* 구분선 */}
       <div className="mx-8 border-t border-blue-100 flex-shrink-0" />
 
-      {/* ── 하단: AI 검색 결과 & 폴더 분석 섹션 ── */}
+      {/* ── 하단: AI 검색 결과 ── */}
       <div className="flex-1 overflow-y-auto px-8 py-6 space-y-6">
 
         {/* 검색 에러 */}
@@ -652,81 +373,6 @@ export default function SearchTab() {
             </div>
           </div>
         )}
-
-        {/* LLM Wiki 파일 학습 (Dropzone) */}
-        <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 relative overflow-hidden">
-          <div className="flex items-center gap-2 mb-3">
-            <div className="w-8 h-8 bg-indigo-50 rounded-lg flex items-center justify-center">
-              <svg className="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
-                  d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
-              </svg>
-            </div>
-            <h3 className="font-bold text-gray-800 text-base">LLM Wiki 문서 학습</h3>
-          </div>
-          <p className="text-sm text-gray-400 mb-4">
-            여기에 올려진 문서들은 자동으로 마크다운(MD)으로 요약되어 앱 내부에 저장되며 팀원들과 공유됩니다.
-          </p>
-
-          <div
-            onDragEnter={handleDragEnter}
-            onDragOver={handleDragOver}
-            onDragLeave={handleDragLeave}
-            onDrop={handleDrop}
-            className={`border-2 border-dashed rounded-xl p-8 flex flex-col items-center justify-center text-center transition-colors ${
-              isDragOver ? 'border-indigo-500 bg-indigo-50' : 'border-gray-200 bg-gray-50'
-            }`}
-          >
-            <svg className={`w-10 h-10 mb-3 ${isDragOver ? 'text-indigo-500' : 'text-gray-400'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
-            </svg>
-            <p className="text-sm font-semibold text-gray-700">학습할 파일을 여기에 놓아주세요 (최대 5개)</p>
-            <p className="text-xs text-gray-400 mt-1">지원 형식: PDF, DOCX, XLSX, HWP, TXT 등</p>
-          </div>
-
-          {pendingFiles.length > 0 && (
-            <div className="mt-4 bg-gray-50 rounded-xl p-4 border border-gray-100">
-              <h4 className="text-xs font-bold text-gray-500 mb-2">대기 중인 파일 ({pendingFiles.length}/5)</h4>
-              <ul className="space-y-2 mb-4">
-                {pendingFiles.map((f, i) => (
-                  <li key={i} className="text-sm flex items-center justify-between text-gray-700 bg-white px-3 py-2 rounded-lg border border-gray-100 shadow-sm">
-                    <span className="truncate">{f.name}</span>
-                    <button 
-                      onClick={() => setPendingFiles(prev => prev.filter((_, idx) => idx !== i))}
-                      className="text-red-400 hover:text-red-600 p-1"
-                      disabled={isUploading}
-                    >
-                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-              <button
-                onClick={startLearning}
-                disabled={isUploading}
-                className="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold rounded-xl transition shadow-sm hover:shadow-md disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-              >
-                {isUploading ? (
-                  <>
-                    <svg className="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
-                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z" />
-                    </svg>
-                    학습 진행 중...
-                  </>
-                ) : (
-                  '학습 시작 (확인)'
-                )}
-              </button>
-            </div>
-          )}
-          
-          {uploadMessage && (
-            <div className={`mt-3 text-sm font-semibold text-center px-4 py-2 rounded-xl ${uploadMessage.includes('완료') ? 'bg-green-50 text-green-700' : 'bg-indigo-50 text-indigo-700'}`}>
-              {uploadMessage}
-            </div>
-          )}
-        </div>
 
       </div>
 

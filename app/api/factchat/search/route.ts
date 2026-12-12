@@ -1,14 +1,23 @@
 import { NextResponse } from 'next/server'
 import * as fsModule from 'fs'
 import * as path from 'path'
-import { parseFileToText } from '@/lib/fileParser'
 import { buildDbContext, DbContextOptions } from '@/lib/dbContextBuilder'
+import { buildArchiveContext } from '@/lib/archiveContextBuilder'
+
+export const maxDuration = 60
 
 export async function POST(req: Request) {
   console.log('[DEBUG] /api/factchat/search POST STARTED')
   try {
     const body = await req.json()
-    const { query, model, useFolderContext, folderPath, useDbContext, dbContextOptions } = body
+    const {
+      query,
+      model,
+      useFolderContext,
+      useDbContext,
+      dbContextOptions,
+      useArchiveContext,
+    } = body
 
     if (!query) {
       return NextResponse.json({ error: '검색어를 입력해주세요.' }, { status: 400 })
@@ -24,10 +33,14 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: '서버에 API URL이 설정되지 않았습니다. .env.local 파일을 확인해주세요.' }, { status: 500 })
     }
 
-    // DB 콘텍스트
+    // DB 콘텍스트 & 자료실 콘텍스트 병렬 로드
     let dbContextStr = ''
     let dbSummary = ''
-    if (useDbContext && dbContextOptions) {
+    let archiveContextStr = ''
+    let archiveSummary = ''
+
+    const dbPromise = (async () => {
+      if (!useDbContext || !dbContextOptions) return
       try {
         const opts: DbContextOptions = {
           useHandover: !!dbContextOptions.useHandover,
@@ -45,9 +58,23 @@ export async function POST(req: Request) {
       } catch (err) {
         console.error('[DEBUG] DB context build error:', err)
       }
-    }
+    })()
 
-    // 폴더 콘텍스트 (data/wiki/md 하드코딩)
+    const archivePromise = (async () => {
+      if (!useArchiveContext) return
+      try {
+        const result = await buildArchiveContext(query)
+        archiveContextStr = result.context
+        archiveSummary = result.summary
+        console.log('[DEBUG] Archive Context loaded: ' + result.summary)
+      } catch (err) {
+        console.error('[DEBUG] Archive context build error:', err)
+      }
+    })()
+
+    await Promise.all([dbPromise, archivePromise])
+
+    // 폴더 콘텍스트 (하위 호환)
     let folderContext = ''
     if (useFolderContext) {
       try {
@@ -72,13 +99,19 @@ export async function POST(req: Request) {
       }
     }
 
+    const summaryParts = [dbSummary, archiveSummary].filter(Boolean)
+    const combinedSummary = summaryParts.join(' | ')
+
     // 시스템 프롬프트 조립
-    let systemContent = '당신은 KBS 라디오 업무 인수인계 시스템의 검색 어시스턴트입니다. 사용자의 질문에 친절하고 정확하게 답변해주세요.'
-    if (dbSummary) {
-      systemContent += '\n\n참고로, 이 답변을 생성하기 위해 ' + dbSummary
+    let systemContent = '당신은 KBS 라디오 업무 인수인계 시스템의 검색 어시스턴트입니다. 사용자의 질문에 친절하고 정확하게 답변해주세요. 참고 데이터(DB 또는 자료실 게시글·첨부파일)에서 찾은 정보를 답변할 때는 출처(날짜, 자료실 글 제목 또는 파일명)를 함께 안내해주세요.'
+    if (combinedSummary) {
+      systemContent += '\n\n참고로, 이 답변을 생성하기 위해 불러온 데이터 요약: ' + combinedSummary
     }
     if (dbContextStr) {
       systemContent += '\n\n' + dbContextStr
+    }
+    if (archiveContextStr) {
+      systemContent += '\n\n' + archiveContextStr
     }
     if (folderContext) {
       systemContent += '\n\n[참고 자료 - 사용자 지정 폴더 내용]\n' + folderContext
@@ -99,7 +132,7 @@ export async function POST(req: Request) {
       }
     } else {
       payload = {
-        model: model || 'gemini-3.5-flash-lite',
+        model: model || 'gpt-6-luna',
         messages: [
           { role: 'system', content: systemContent },
           { role: 'user', content: query },
@@ -148,7 +181,7 @@ export async function POST(req: Request) {
     }
 
     console.log('[DEBUG] /api/factchat/search RETURNING 200 with answer length: ' + answer.length)
-    return NextResponse.json({ answer, dbSummary })
+    return NextResponse.json({ answer, dbSummary: combinedSummary })
   } catch (error: any) {
     console.error('[DEBUG] Search API Error Catch Block:', error)
     return NextResponse.json(
