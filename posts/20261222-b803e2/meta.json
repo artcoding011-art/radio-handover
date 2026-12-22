@@ -1,0 +1,28 @@
+{
+  "id": "20261222-b803e2",
+  "title": "KBS창원 라디오 MCP 접속 매뉴얼",
+  "author": "admin",
+  "isNotice": false,
+  "createdAt": "2026-12-22T02:16:03.116Z",
+  "updatedAt": "2026-12-22T02:16:03.116Z",
+  "attachmentCount": 1,
+  "hasImage": false,
+  "hasLargeFile": false,
+  "attachmentNames": [
+    "MCP_MANUAL.md"
+  ],
+  "no": 8,
+  "attachments": [
+    {
+      "id": "1797905757847_b26e29",
+      "name": "MCP_MANUAL.md",
+      "path": "posts/20261222-b803e2/files/file_1797905757847_b26e29.md",
+      "size": 9629,
+      "mimeType": "text/markdown",
+      "isImage": false,
+      "uploadedAt": "2026-12-22T02:15:59.096Z",
+      "storage": "github"
+    }
+  ],
+  "images": []
+}
