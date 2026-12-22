@@ -1,6 +1,21 @@
 {
-  "lastNo": 7,
+  "lastNo": 8,
   "posts": [
+    {
+      "id": "20261222-b803e2",
+      "title": "KBS창원 라디오 MCP 접속 매뉴얼",
+      "author": "admin",
+      "isNotice": false,
+      "createdAt": "2026-12-22T02:16:03.116Z",
+      "updatedAt": "2026-12-22T02:16:03.116Z",
+      "attachmentCount": 1,
+      "hasImage": false,
+      "hasLargeFile": false,
+      "attachmentNames": [
+        "MCP_MANUAL.md"
+      ],
+      "no": 8
+    },
     {
       "id": "20261210-db56eb",
       "no": 7,
