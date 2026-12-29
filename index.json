@@ -1,6 +1,21 @@
 {
-  "lastNo": 8,
+  "lastNo": 9,
   "posts": [
+    {
+      "id": "20261229-3a3e0f",
+      "title": "라디오 전국일주 참여 녹음 매뉴얼 (본사 연결 녹음, 상행 예비 패치·체크리스트)",
+      "author": "admin",
+      "isNotice": false,
+      "createdAt": "2026-12-29T07:45:02.162Z",
+      "updatedAt": "2026-12-29T07:45:02.162Z",
+      "attachmentCount": 1,
+      "hasImage": false,
+      "hasLargeFile": false,
+      "attachmentNames": [
+        "라디오 전국일주 참여 녹음 매뉴얼.pdf"
+      ],
+      "no": 9
+    },
     {
       "id": "20261222-b803e2",
       "title": "KBS창원 라디오 MCP 접속 매뉴얼",
