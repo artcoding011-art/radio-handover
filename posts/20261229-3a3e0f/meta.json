@@ -1,0 +1,28 @@
+{
+  "id": "20261229-3a3e0f",
+  "title": "라디오 전국일주 참여 녹음 매뉴얼 (본사 연결 녹음, 상행 예비 패치·체크리스트)",
+  "author": "admin",
+  "isNotice": false,
+  "createdAt": "2026-12-29T07:45:02.162Z",
+  "updatedAt": "2026-12-29T07:45:02.162Z",
+  "attachmentCount": 1,
+  "hasImage": false,
+  "hasLargeFile": false,
+  "attachmentNames": [
+    "라디오 전국일주 참여 녹음 매뉴얼.pdf"
+  ],
+  "no": 9,
+  "attachments": [
+    {
+      "id": "1798530287049_f72a6a",
+      "name": "라디오 전국일주 참여 녹음 매뉴얼.pdf",
+      "path": "posts/20261229-3a3e0f/files/file_1798530287049_f72a6a.pdf",
+      "size": 681809,
+      "mimeType": "application/pdf",
+      "isImage": false,
+      "uploadedAt": "2026-12-29T07:44:48.855Z",
+      "storage": "github"
+    }
+  ],
+  "images": []
+}
